@@ -1,51 +1,155 @@
-# ===== NIGERIAN LANGUAGES DICTIONARY =====
 
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+# Nigerian language dictionary
 dictionary = {
-    # HAUSA
-    "sannu": "Hello (Hausa)",
-    "na gode": "Thank you (Hausa)",
-    "ruwa": "Water (Hausa)",
-    "abinci": "Food (Hausa)",
-    "gida": "House (Hausa)",
+    "Hausa": {
+        "sannu": "Hello",
+        "na gode": "Thank you",
+        "ruwa": "Water",
+        "abinci": "Food",
+        "gida": "House"
+    },
 
-    # YORUBA
-    "bawo ni": "How are you? (Yoruba)",
-    "e se": "Thank you (Yoruba)",
-    "omi": "Water (Yoruba)",
-    "ounje": "Food (Yoruba)",
-    "ile": "House (Yoruba)",
+    "Yoruba": {
+        "bawo ni": "How are you?",
+        "e se": "Thank you",
+        "omi": "Water",
+        "ounje": "Food",
+        "ile": "House"
+    },
 
-    # IGBO
-    "ndewo": "Hello (Igbo)",
-    "daalu": "Thank you (Igbo)",
-    "mmiri": "Water (Igbo)",
-    "nri": "Food (Igbo)",
-    "ulo": "House (Igbo)",
+    "Igbo": {
+        "ndewo": "Hello",
+        "daalu": "Thank you",
+        "mmiri": "Water",
+        "nri": "Food",
+        "ulo": "House"
+    },
 
-    # TIV
-    "m sugh": "Thank you (Tiv)",
-    "aondo": "God (Tiv)",
-    "ter": "Father (Tiv)",
-    "iye": "Mother (Tiv)",
-    "mba": "No (Tiv)"
+    "Tiv": {
+        "m sugh": "Thank you",
+        "aondo": "God",
+        "ter": "Father",
+        "iye": "Mother",
+        "mba": "No"
+    },
+
+    "Edo": {
+        "koyo": "Welcome",
+        "ovbi": "Child",
+        "ogie": "King",
+        "emwin": "Thing",
+        "uhunmwun": "Head"
+    }
 }
 
-print("===== NIGERIAN LANGUAGES DICTIONARY =====")
-print("Available languages: Tiv, Hausa, Yoruba and Igbo")
+# Create main window
+window = tk.Tk()
+window.title("NAIJA TRANSLATIONS")
+window.geometry("450x450")
+window.resizable(False, False)
+window.configure(bg="#eaf2f8")
 
-while True:
-    word = input("\nWhat do you want to ask? ").lower().strip()
+# Heading
+heading = tk.Label(
+    window,
+    text="NAIJA TRANSLATIONS",
+    font=("Arial", 20, "bold"),
+    bg="#eaf2f8",
+    fg="#153e75"
+)
+heading.pack(pady=25)
 
-    if word in dictionary:
-        print("English Meaning:", dictionary[word])
+# Language selection
+language_label = tk.Label(
+    window,
+    text="Select Language",
+    font=("Arial", 12),
+    bg="#eaf2f8"
+)
+language_label.pack()
+
+language_box = ttk.Combobox(
+    window,
+    values=list(dictionary.keys()),
+    state="readonly",
+    font=("Arial", 12),
+    width=25
+)
+language_box.pack(pady=10)
+language_box.set("Select Language")
+
+# Word input
+word_label = tk.Label(
+    window,
+    text="Enter Word",
+    font=("Arial", 12),
+    bg="#eaf2f8"
+)
+word_label.pack(pady=5)
+
+word_entry = tk.Entry(
+    window,
+    font=("Arial", 14),
+    width=27,
+    justify="center"
+)
+word_entry.pack(pady=5)
+
+# Translation display
+result_label = tk.Label(
+    window,
+    text="Translated Word",
+    font=("Arial", 14, "bold"),
+    bg="#eaf2f8",
+    fg="#153e75"
+)
+result_label.pack(pady=25)
+
+# Translation function
+def translate_word():
+    language = language_box.get()
+    word = word_entry.get().strip().lower()
+
+    if language == "Select Language":
+        messagebox.showwarning(
+            "Warning",
+            "Please select a language!"
+        )
+        return
+
+    if word == "":
+        messagebox.showwarning(
+            "Warning",
+            "Please enter a word!"
+        )
+        return
+
+    if word in dictionary[language]:
+        result = dictionary[language][word]
+        result_label.config(
+            text="English Meaning: " + result,
+            fg="green"
+        )
     else:
-        print("Invalid! Word not found in the dictionary.")
-        continue
+        result_label.config(
+            text="Invalid! Word not found.",
+            fg="red"
+        )
 
-    next_question = input("\nNext? (yes/no): ").lower().strip()
+# Translate button
+translate_button = tk.Button(
+    window,
+    text="TRANSLATE",
+    font=("Arial", 12, "bold"),
+    bg="#153e75",
+    fg="white",
+    width=18,
+    command=translate_word
+)
+translate_button.pack(pady=10)
 
-    if next_question == "yes":
-        continue
-    else:
-        print("Thank you for using the dictionary!")
-        break
+# Run application
+window.mainloop()
